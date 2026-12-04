@@ -53,7 +53,7 @@
 
         <!-- Servicio de descargas (estaba en el código pero no declarado) -->
         <service
-            android:name="com.orlando.iptv.data.DlService"
+            android:name="com.orlando.iptv.DlService"
             android:exported="false"
             android:foregroundServiceType="dataSync" />
 

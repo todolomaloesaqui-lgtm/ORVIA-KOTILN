@@ -3,7 +3,7 @@ name: ORVIA Build APK
 on:
   workflow_dispatch:
   push:
-    branches: [master]
+    branches: [main, master]
 
 jobs:
   build:

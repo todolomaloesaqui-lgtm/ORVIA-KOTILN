@@ -184,7 +184,14 @@ fun BoxScope.VideoOverlays() {
 
 @Composable
 fun VideoArea(onCollapse: () -> Unit) {
-    Box(Modifier.fillMaxWidth().background(Color.Black).zIndex(if (Playback.rotDir == -1) 1f else 0f), Alignment.Center) {
+    // animación de entrada: el reproductor baja y aparece al expandirse
+    val enter = remember { Animatable(if (Store.animMiniPlayer) 0f else 1f) }
+    LaunchedEffect(Unit) { if (enter.value < 1f) enter.animateTo(1f, tween(320, easing = FastOutSlowInEasing)) }
+    Box(
+        Modifier.fillMaxWidth().background(Color.Black).zIndex(if (Playback.rotDir == -1) 1f else 0f)
+            .graphicsLayer { alpha = enter.value; translationY = (1f - enter.value) * -40f },
+        Alignment.Center
+    ) {
         Box(
             Modifier.widthIn(max = 680.dp).fillMaxWidth().aspectRatio(16f / 9f).graphicsLayer {
                 if (Playback.rotDir == -1) {

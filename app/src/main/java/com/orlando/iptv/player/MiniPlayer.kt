@@ -90,6 +90,10 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.spring
+import androidx.compose.ui.graphics.graphicsLayer
+import com.orlando.iptv.anim.PlayerSkeleton
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -210,11 +214,18 @@ fun MiniPlayer(onExpand: () -> Unit) {
 
 @Composable
 fun GenericExpanded() {
-    Column(Modifier.fillMaxSize()) {
+    // se expande desde la esquina del mini reproductor
+    val t = remember { Animatable(if (Store.animMiniPlayer) 0f else 1f) }
+    LaunchedEffect(Unit) { if (t.value < 1f) t.animateTo(1f, spring(dampingRatio = 0.85f, stiffness = 300f)) }
+    Column(Modifier.fillMaxSize().graphicsLayer {
+        scaleX = 0.88f + 0.12f * t.value; scaleY = 0.88f + 0.12f * t.value
+        alpha = t.value; transformOrigin = TransformOrigin(1f, 1f)
+    }) {
         VideoArea(onCollapse = { Playback.collapse() })
         Column(Modifier.padding(16.dp)) {
             Text(Playback.title, color = Color.White, fontSize = 22.sp, fontWeight = FontWeight.Bold)
             Spacer(Modifier.height(16.dp))
+            if (Playback.buffering) PlayerSkeleton()
             OutlinedButton(onClick = { Playback.stop() }) { Text("Cerrar reproducción") }
         }
     }
