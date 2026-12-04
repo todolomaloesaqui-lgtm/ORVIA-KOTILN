@@ -1,0 +1,24 @@
+.gradle/
+build/
+**/build/
+local.properties
+*.iml
+.idea/
+*.backup
+*.apk
+*.jks
+*.keystore
+keystore.properties
+.DS_Store
+
+# Documentacion interna y scripts locales
+AndroidManifest-CAMBIOS.txt
+CAMBIOS_RONDA3.txt
+INSTRUCCIONES.txt
+INTEGRACION_REALIZADA.txt
+LIMPIEZA.txt
+LUMIO_TEMA_ROJO.txt
+README_CAMBIOS_PLAYER.txt
+README_CAMBIOS_REPRODUCTOR.txt
+TERMUX-GITHUB.txt
+subir-github.sh
