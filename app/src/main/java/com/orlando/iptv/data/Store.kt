@@ -1,5 +1,7 @@
 package com.orlando.iptv
 
+import com.orlando.orvia.R
+
 import android.app.Notification
 import android.content.Context
 import android.content.SharedPreferences
