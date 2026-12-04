@@ -196,7 +196,7 @@ fun SettingsScreen(onRefresh: () -> Unit, onLogout: () -> Unit) {
         SettingSwitch("Animación de navegación", aNavigation) { aNavigation = it; Store.setAnimNavigation(it) }
         SettingSwitch("Entrada del mini reproductor", aMini) { aMini = it; Store.setAnimMiniPlayer(it) }
         SettingSwitch("Animación de controles", aControls) { aControls = it; Store.setAnimControls(it) }
-        SettingSwitch("Transición a pantalla completa", aFullscreen) { aFullscreen = it; Store.setAnimFullscreen(it) }
+        SettingSwitch("Transición a pantalla completa", aFullscreen) { aFullscreen = it; Store.saveAnimFullscreen(it) }
 
         SettingHeader("Descargas")
         SettingSwitch("Descargar el siguiente episodio automáticamente", auto) { auto = it; Store.setAutoDlNext(it) }

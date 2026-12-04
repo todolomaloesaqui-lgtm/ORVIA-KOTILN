@@ -98,7 +98,7 @@ object Store {
     fun setAnimNavigation(v: Boolean) { animNavigation = v; p.edit().putBoolean("animNavigation", v).apply() }
     fun setAnimMiniPlayer(v: Boolean) { animMiniPlayer = v; p.edit().putBoolean("animMiniPlayer", v).apply() }
     fun setAnimControls(v: Boolean) { animControls = v; p.edit().putBoolean("animControls", v).apply() }
-    fun setAnimFullscreen(v: Boolean) { animFullscreen = v; p.edit().putBoolean("animFullscreen", v).apply() }
+    fun saveAnimFullscreen(v: Boolean) { animFullscreen = v; p.edit().putBoolean("animFullscreen", v).apply() }
 
     fun bufferSec(): Int = p.getInt("bufferSec", 0)
     fun setBufferSec(v: Int) { p.edit().putInt("bufferSec", v).apply() }
