@@ -192,10 +192,10 @@ fun SettingsScreen(onRefresh: () -> Unit, onLogout: () -> Unit) {
         SettingSwitch("Deslizar hacia arriba = siguiente canal", swUp) { swUp = it; Store.setSwipeUpNext(it) }
 
         SettingHeader("Animaciones")
-        SettingSwitch("Efecto Shimmer de carga", aShimmer) { aShimmer = it; Store.setAnimShimmer(it) }
-        SettingSwitch("Animación de navegación", aNavigation) { aNavigation = it; Store.setAnimNavigation(it) }
-        SettingSwitch("Entrada del mini reproductor", aMini) { aMini = it; Store.setAnimMiniPlayer(it) }
-        SettingSwitch("Animación de controles", aControls) { aControls = it; Store.setAnimControls(it) }
+        SettingSwitch("Efecto Shimmer de carga", aShimmer) { aShimmer = it; Store.saveAnimShimmer(it) }
+        SettingSwitch("Animación de navegación", aNavigation) { aNavigation = it; Store.saveAnimNavigation(it) }
+        SettingSwitch("Entrada del mini reproductor", aMini) { aMini = it; Store.saveAnimMiniPlayer(it) }
+        SettingSwitch("Animación de controles", aControls) { aControls = it; Store.saveAnimControls(it) }
         SettingSwitch("Transición a pantalla completa", aFullscreen) { aFullscreen = it; Store.saveAnimFullscreen(it) }
 
         SettingHeader("Descargas")

@@ -94,10 +94,10 @@ object Store {
         p.edit().putString("type", type).putString("url", url).putString("user", user).putString("pass", pass).apply()
     }
 
-    fun setAnimShimmer(v: Boolean) { animShimmer = v; p.edit().putBoolean("animShimmer", v).apply() }
-    fun setAnimNavigation(v: Boolean) { animNavigation = v; p.edit().putBoolean("animNavigation", v).apply() }
-    fun setAnimMiniPlayer(v: Boolean) { animMiniPlayer = v; p.edit().putBoolean("animMiniPlayer", v).apply() }
-    fun setAnimControls(v: Boolean) { animControls = v; p.edit().putBoolean("animControls", v).apply() }
+    fun saveAnimShimmer(v: Boolean) { animShimmer = v; p.edit().putBoolean("animShimmer", v).apply() }
+    fun saveAnimNavigation(v: Boolean) { animNavigation = v; p.edit().putBoolean("animNavigation", v).apply() }
+    fun saveAnimMiniPlayer(v: Boolean) { animMiniPlayer = v; p.edit().putBoolean("animMiniPlayer", v).apply() }
+    fun saveAnimControls(v: Boolean) { animControls = v; p.edit().putBoolean("animControls", v).apply() }
     fun saveAnimFullscreen(v: Boolean) { animFullscreen = v; p.edit().putBoolean("animFullscreen", v).apply() }
 
     fun bufferSec(): Int = p.getInt("bufferSec", 0)
